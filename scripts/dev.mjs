@@ -18,6 +18,7 @@ setTimeout(() => {
     build.kill();
     process.exit(0);
   };
+  server.on('exit', stop);
   process.on('SIGINT', stop);
   process.on('SIGTERM', stop);
 }, 2500);
