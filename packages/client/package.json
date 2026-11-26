@@ -1,0 +1,13 @@
+{
+  "name": "@kikao/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/engine/index.ts"
+  },
+  "dependencies": {
+    "@kikao/protocol": "*",
+    "preact": "^10.29.0"
+  }
+}

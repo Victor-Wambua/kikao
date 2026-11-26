@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+test-results/
+playwright-report/
+.DS_Store
+.kikao-data/

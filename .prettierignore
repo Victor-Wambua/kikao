@@ -1,0 +1,7 @@
+dist
+node_modules
+package-lock.json
+docs/screenshots
+packages/client/public/icons
+test-results
+playwright-report
