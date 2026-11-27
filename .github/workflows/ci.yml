@@ -32,6 +32,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: End-to-end tests
         run: npx playwright test
+      - name: Build and test the static demo
+        run: npm run test:demo
       - name: Upload Playwright traces
         if: failure()
         uses: actions/upload-artifact@v4
