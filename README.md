@@ -3,14 +3,26 @@
 **Team chat built for unreliable connections.** Offline-first, never loses or duplicates a message, light on data.
 _Kikao_ is Swahili for "a sitting, a gathering".
 
+**Live demo: <https://victor-wambua.github.io/kikao/>**. Three simulated phones and a server running in your browser. Cut a link, drop a reply, write offline, and check that every message lands once.
+
 [![CI](https://github.com/Victor-Wambua/kikao/actions/workflows/ci.yml/badge.svg)](https://github.com/Victor-Wambua/kikao/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node 22 | 24](https://img.shields.io/badge/node-22%20%7C%2024-3c873a)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)
 
-> **Status:** portfolio build. Runs locally with synthetic sample data. Not deployed.
+> **Status:** portfolio build. Runs locally with synthetic sample data. The server is not deployed; the live demo is a static page that runs the real code in your browser.
 
 ![Kikao on desktop: a channel, delivery ticks, and the sidebar](docs/screenshots/desktop-chat.png)
+
+## Live demo
+
+The [network lab](https://victor-wambua.github.io/kikao/) is a static page on GitHub Pages. It runs the project's real client engine (outbox, retries, reconnect, replay) and the real `Hub` and `Repo` server classes, unchanged, on SQLite compiled to WebAssembly ([sql.js](https://github.com/sql-js/sql.js)), joined by an in-page transport. Three phones can be cut off, slowed, made to lose frames or acknowledgements, restarted, and put on data saver, with a live event log, the server's messages table and a check that every phone matches it.
+
+Simulated: the WebSocket (a function call replaces it), the HTTP sign-in (the page signs the tokens itself), IndexedDB (memory instead, same interface), and some timers (first retry after 2 s, cap 12 s). Everything is in browser memory and resets on reload. Build and test it with `npm run build:demo` and `npm run test:demo`; `npm run demo` serves it locally.
+
+![The lab with Baraka offline: two messages waiting in the outbox, shown as sending](docs/screenshots/demo-offline.png)
+
+![After a lost acknowledgement: one stored row per message, every phone matching the server](docs/screenshots/demo-exactly-once.png)
 
 ## The problem
 
@@ -105,8 +117,8 @@ npm run test:e2e     # builds, then Playwright (needs: npx playwright install ch
 npm run check        # lint, typecheck, tests, build
 ```
 
-Real counts from the last run: **158 Vitest tests (131 unit, 27 integration) and 3 Playwright end-to-end
-tests, all passing.** CI runs lint, typecheck, tests, build and e2e on Node 22 and Node 24.
+Real counts from the last run: **168 Vitest tests (135 unit, 33 integration) and 3 Playwright end-to-end
+tests, plus 7 browser tests for the demo, all passing.** CI runs lint, typecheck, tests, build, e2e and the demo tests on Node 22 and Node 24.
 
 | Layer       | What is covered                                                                                                                                                                                                                                                                                                                                                                                   |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -129,6 +141,7 @@ packages/
 tests/        unit/, integration/, helpers/
 e2e/          Playwright specs
 scripts/      build, dev, icon generation
+demo/         static demo: lab, shims for node:sqlite/node:crypto, build, browser tests
 docs/         PROTOCOL.md, CASE-STUDY.md, screenshots/
 ```
 
