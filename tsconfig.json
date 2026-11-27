@@ -6,5 +6,5 @@
     "jsxImportSource": "preact",
     "types": ["node"]
   },
-  "include": ["packages/*/src", "tests", "e2e", "scripts", "*.config.ts", "*.config.mjs"]
+  "include": ["packages/*/src", "tests", "e2e", "scripts", "demo", "*.config.ts", "*.config.mjs"]
 }

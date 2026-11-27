@@ -23,6 +23,7 @@ export default tseslint.config(
         caches: 'readonly',
         fetch: 'readonly',
         URL: 'readonly',
+        location: 'readonly',
         Response: 'readonly',
         setTimeout: 'readonly',
         clearTimeout: 'readonly',

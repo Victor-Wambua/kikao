@@ -14,6 +14,8 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:demo": "node demo/build.mjs",
+    "demo": "npm run build:demo && node demo/serve.mjs",
     "start": "node --disable-warning=ExperimentalWarning dist/server.js",
     "dev": "node scripts/dev.mjs",
     "typecheck": "tsc -p tsconfig.json",
@@ -23,16 +25,19 @@
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "npm run build && playwright test",
+    "test:demo": "npm run build:demo && playwright test -c playwright.demo.config.ts",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
     "@playwright/test": "1.65.1",
     "@types/node": "^22.20.0",
+    "@types/sql.js": "^1.16.1",
     "@types/ws": "^8.18.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.15.0",
     "prettier": "^3.10.1",
+    "sql.js": "^1.13.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
